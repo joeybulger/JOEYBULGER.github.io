@@ -12,3 +12,5 @@ Preview locally: run `python -m http.server 8000` in this folder, then visit htt
 
 ## Version 2
 Upload all files to the repository root, replacing existing files. Preserve any photos you have already uploaded. Main headshot: assets/images/personal.webp. Occupational portraits retain their original filenames. Edit index.html for page copy, script.js for titles, battleship.js for simulation cost and messages. The supplied résumé is included unchanged, including personal contact and clearance information; review before publishing. The legacy résumé filename is also retained. The game now opens inline. Store is a placeholder.
+
+V3: store.html is a separate page. Edit index.html for contact details and location; battleship.js for unit cost and ticker duration (2200 milliseconds); script.js for text scramble duration (850 milliseconds). The resume PDF is unchanged from V2; review personal information before publishing.

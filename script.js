@@ -13,3 +13,22 @@ $('meet').addEventListener('click',e=>{e.preventDefault();openTeam()});
 document.querySelector('nav a[href="#leadership"]').addEventListener('click',e=>{e.preventDefault();openTeam()});
 $('close-team').onclick=()=>{$('leadership').hidden=true;clearInterval(timer);$('meet').focus();};
 if(location.hash==='#leadership')openTeam();
+
+/* V3: text-only scramble; preserves links, line breaks and accessible names. */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+ const active=new WeakMap();
+ function scramble(el){
+  if(active.has(el))return;
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];
+  while(walker.nextNode()){const n=walker.currentNode;if(n.nodeValue.trim())nodes.push([n,n.nodeValue]);}
+  if(!nodes.length)return;
+  const label=el.textContent.trim();const prior=el.getAttribute('aria-label');el.setAttribute('aria-label',label);const start=performance.now();active.set(el,true);
+  function frame(now){const progress=Math.min(1,(now-start)/850);for(const [n,original] of nodes){n.nodeValue=Array.from(original,(c,i)=> /[a-z0-9]/i.test(c)&&i>=original.length*progress?glyphs[Math.floor(Math.random()*glyphs.length)]:c).join('');}if(progress<1)requestAnimationFrame(frame);else{for(const [n,v] of nodes)n.nodeValue=v;active.delete(el);if(prior===null)el.removeAttribute('aria-label');else el.setAttribute('aria-label',prior);}}
+  requestAnimationFrame(frame);
+ }
+ document.querySelectorAll('header .brand, nav a, .hero h1, .hero .eyebrow, .hero .lead').forEach(scramble);
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){scramble(e.target);observer.unobserve(e.target)}}),{threshold:.25});
+ document.querySelectorAll('main section:not(.hero) h2, main section:not(.hero) p:not(.log):not(.micro)').forEach(e=>observer.observe(e));
+ document.querySelectorAll('nav a, .button').forEach(e=>e.addEventListener('pointerenter',()=>scramble(e)));
+}

@@ -41,7 +41,7 @@
     <a href="#contact">
      Contact
     </a>
-    <a href="#store">
+    <a href="store.html">
      Store
     </a>
    </nav>
@@ -62,7 +62,7 @@
     </div>
     <div class="content">
      <p class="eyebrow">
-      EST. 1993 / INDEPENDENTLY OPERATED
+      JOSEPH “JOEY” BULGER IV / EST. 1993
      </p>
      <h1>
       AN INDEPENDENT
@@ -72,7 +72,7 @@
      <p class="lead">
       Engineering. Enterprise. Intellectual curiosity.
      </p>
-     <a class="button" href="#about">
+     <a class="button" href="#experience">
       PERUSE PERTINENT INFORMATION
       <span>
        ↘
@@ -223,77 +223,83 @@
        INITIATE HOSTILITIES ↘
       </button>
      </div>
-     <button aria-controls="game" aria-expanded="false" aria-label="Open naval warfare simulator" class="radar" id="radar-launch">
-      <div>
-      </div>
-      <i>
-      </i>
-      <i style="left:68%;top:37%">
-      </i>
-      <i style="left:74%;top:30%">
-      </i>
-      <i style="left:58%;top:42%">
-      </i>
-      <i style="left:78%;top:44%">
-      </i>
-      <i style="left:46%;top:29%">
-      </i>
-      <i style="left:33%;top:65%">
-      </i>
-      <i style="left:38%;top:71%">
-      </i>
-      <b>
-       SIM / 001 · CONTACTS 08
-      </b>
-     </button>
-    </div>
-    <div hidden="" id="game">
-     <div class="game-layout">
-      <div>
-       <p class="eyebrow">
-        TACTICAL ENGAGEMENT / 6 × 6
-       </p>
-       <div class="gameboard" id="board">
+     <div class="radar-column">
+      <button aria-controls="game" aria-expanded="false" aria-label="Open naval warfare simulator" class="radar" id="radar-launch">
+       <div>
        </div>
-      </div>
-      <div>
-       <p class="eyebrow">
-        MUNITION / BLOCK IV TOMAHAWK (TLAM-E)
-       </p>
-       <p class="micro">
-        SIMULATION UNIT COST: $1,500,000 (ILLUSTRATIVE)
-       </p>
-       <div class="game-stats">
+       <i>
+       </i>
+       <i style="left:68%;top:37%">
+       </i>
+       <i style="left:74%;top:30%">
+       </i>
+       <i style="left:58%;top:42%">
+       </i>
+       <i style="left:78%;top:44%">
+       </i>
+       <i style="left:46%;top:29%">
+       </i>
+       <i style="left:33%;top:65%">
+       </i>
+       <i style="left:38%;top:71%">
+       </i>
+       <b>
+        SIM / 001 · CONTACTS 08
+       </b>
+      </button>
+      <div hidden="" id="game">
+       <div class="game-layout">
         <div>
-         SHOTS FIRED
-         <strong id="shots">
-          0
-         </strong>
+         <p class="eyebrow">
+          TACTICAL ENGAGEMENT / 6 × 6
+         </p>
+         <div class="gameboard" id="board">
+         </div>
         </div>
         <div>
-         PROVISIONAL HITS
-         <strong id="hits">
-          0
-         </strong>
-        </div>
-        <div>
-         EXPENDITURE
-         <strong id="cost">
-          $0
-         </strong>
+         <p class="eyebrow">
+          MUNITION / BLOCK IV TOMAHAWK (TLAM-E)
+         </p>
+         <svg aria-label="Stylized missile silhouette" class="munition" role="img" viewbox="0 0 300 75">
+          <path d="M20 30H260L290 37.5 260 45H20Z M40 30L20 12H48L75 30 M40 45L20 63H48L75 45 M140 30L115 10H155L185 30 M140 45L115 65H155L185 45" fill="currentColor">
+          </path>
+         </svg>
+         <p class="micro">
+          SIMULATION UNIT COST: $1,875,000 (ILLUSTRATIVE)
+         </p>
+         <div class="game-stats">
+          <div>
+           SHOTS FIRED
+           <strong id="shots">
+            0
+           </strong>
+          </div>
+          <div>
+           PROVISIONAL HITS
+           <strong id="hits">
+            0
+           </strong>
+          </div>
+          <div>
+           EXPENDITURE
+           <strong id="cost">
+            $0
+           </strong>
+          </div>
+         </div>
+         <p class="log" id="log" role="status">
+         </p>
+         <button class="button" id="reset">
+          RESTART
+         </button>
+         <button class="button" id="surrender">
+          SURRENDER
+         </button>
+         <button class="button" id="close-game">
+          CLOSE
+         </button>
         </div>
        </div>
-       <p class="log" id="log" role="status">
-       </p>
-       <button class="button" id="reset">
-        RESTART
-       </button>
-       <button class="button" id="surrender">
-        SURRENDER
-       </button>
-       <button class="button" id="close-game">
-        CLOSE
-       </button>
       </div>
      </div>
     </div>
@@ -308,23 +314,20 @@
     <p>
      Professional inquiries, personal correspondence and interesting conversations are welcome.
     </p>
+    <div class="contact-details">
+     <a href="mailto:joey.bulger4@boarhogllc.com">
+      joey.bulger4@boarhogllc.com
+     </a>
+     <a href="tel:+17605856196">
+      760-585-6196
+     </a>
+    </div>
     <a class="button" href="https://www.linkedin.com/in/joseph-bulger-iv-712a04450/">
      LINKEDIN ↗
     </a>
     <a class="button" href="https://www.instagram.com/joybulge/">
      INSTAGRAM ↗
     </a>
-   </section>
-   <section id="store">
-    <p class="eyebrow">
-     06 / STORE
-    </p>
-    <h2>
-     UNDER CONSTRUCTION.
-    </h2>
-    <p>
-     Future merchandise and assorted curiosities. Nothing currently available for purchase.
-    </p>
    </section>
   </main>
   <footer>
@@ -335,8 +338,16 @@
     </span>
     J. BULGER / EST. 1993
    </span>
-   <span id="clock">
-   </span>
+   <div class="location">
+    <span id="clock">
+    </span>
+    <div>
+     LAS VEGAS, NV
+    </div>
+    <div>
+     GASS PEAK / 36.4005° N, 115.1805° W
+    </div>
+   </div>
    <span>
     INDEPENDENTLY OWNED &amp; OPERATED.
    </span>
