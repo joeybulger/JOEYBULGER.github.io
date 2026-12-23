@@ -9,3 +9,6 @@ Portrait filenames: ceo.webp, engineer.webp, janitor.webp, it.webp, accountant.w
 Edit index.html to add personal contact links and refine biography. No personal email or phone was invented. The game is intentionally rigged and runs locally in the browser. No analytics or external dependencies.
 
 Preview locally: run `python -m http.server 8000` in this folder, then visit http://localhost:8000. The resume download requires a served PDF.
+
+## Version 2
+Upload all files to the repository root, replacing existing files. Preserve any photos you have already uploaded. Main headshot: assets/images/personal.webp. Occupational portraits retain their original filenames. Edit index.html for page copy, script.js for titles, battleship.js for simulation cost and messages. The supplied résumé is included unchanged, including personal contact and clearance information; review before publishing. The legacy résumé filename is also retained. The game now opens inline. Store is a placeholder.
