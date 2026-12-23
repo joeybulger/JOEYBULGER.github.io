@@ -8,13 +8,13 @@
 <title>
    Joseph Bulger IV | Independent Human Enterprise
   </title>
-<link href="style.css?v=7" rel="stylesheet"/>
-<script defer="" src="script.js?v=7">
+<link href="style.css?v=8" rel="stylesheet"/>
+<script defer="" src="script.js?v=8">
 </script>
 <script defer="" src="battleship.js?v=6">
 </script>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
-<link rel="alternate icon" href="favicon.ico?v=6">
+<link href="favicon.svg?v=6" rel="icon" type="image/svg+xml"/>
+<link href="favicon.ico?v=6" rel="alternate icon"/>
 </head>
 <body>
 <header>
@@ -51,18 +51,7 @@
 </header>
 <main>
 <section class="hero" id="home">
-<div aria-hidden="true" class="hero-art">
-<div class="orbit">
-</div>
-<div class="cross">
-      +
-     </div>
-<div class="art-label">
-      JB / 004
-      <br/>
-      INDEPENDENT SYSTEM
-     </div>
-</div>
+
 <div class="content">
 <p class="eyebrow">
       JOSEPH “JOEY” BULGER IV / EST. 1993
@@ -93,9 +82,7 @@
 </section>
 <section class="split" id="about">
 <div>
-<p class="eyebrow">
-      02 / THE INDIVIDUAL &amp; EXPERIENCE
-     </p>
+<p class="eyebrow">02 / THE INDIVIDUAL</p>
 <h2>
       JOSEPH “JOEY”
       <br/>
@@ -110,31 +97,53 @@
 <p>
       As Director of Modernization at Boarhog LLC, I support technical execution, team development and business operations.
      </p>
-<a class="button" href="#leadership" id="meet">
-      MEET THE ORGANIZATION →
-     </a>
+
+</div>
+
+<div class="leadership-panel" id="leadership">
+<div class="leadership-inner">
+<div>
+<p class="eyebrow">MEET THE ORGANIZATION</p>
+<h2>
+       MANY HATS. ONE HEAD.
+      </h2>
+<p>
+       A vertically integrated personal enterprise. All departments report to the same individual.
+      </p>
 </div>
 <div class="portrait">
 <div aria-hidden="true" class="placeholder">
-      JB
-      <span>
-       04
-      </span>
+       JB
+       <span>
+        04
+       </span>
 </div>
-<img alt="Joseph Bulger IV" onerror="this.hidden=true" src="assets/images/personal.webp"/>
+<img alt="Joseph Bulger IV — Chief Executive Officer" id="headshot" src="assets/images/ceo.webp"/>
 <div class="portrait-caption">
-      Joseph Bulger IV
-      <small>
-       THE INDIVIDUAL
-      </small>
+<span id="role">Chief Executive Officer</span>
+<small hidden="" id="role-note"></small>
+<a hidden="" href="archive.html" id="archive-link">VIEW HISTORICAL RECORD ↗</a>
+<small>
+        JOSEPH BULGER IV
+       </small>
+<div class="controls">
+<button aria-label="Previous portrait" id="prev">
+         ←
+        </button>
+<button aria-label="Pause rotation" id="pause">
+         Ⅱ
+        </button>
+<button aria-label="Next portrait" id="next">
+         →
+        </button>
 </div>
 </div>
-</section>
+</div>
+</div>
+</div></section>
 <section class="experience" id="experience">
 <div class="content">
-<p class="eyebrow">
-      02 / PROFESSIONAL RECORD
-     </p>
+<p class="eyebrow">03 / PROFESSIONAL RECORD</p>
 <h2>
       EXPERIENCE.
       <br/>
@@ -156,54 +165,11 @@
       </a>
 </div>
 </div>
-</section>
-<section id="leadership">
-<div class="split">
-<div>
-<p class="eyebrow">
-       03 / ORGANIZATIONAL STRUCTURE
-      </p>
-<h2>
-       MANY HATS. ONE HEAD.
-      </h2>
-<p>
-       A vertically integrated personal enterprise. All departments report to the same individual.
-      </p>
+<div class="career-timeline"><figure><img alt="Air Force basic training" loading="lazy" src="assets/images/airforce.webp"/><figcaption><small>2012–2016 / U.S. AIR FORCE</small><strong>Ground radar systems</strong></figcaption></figure><figure><img alt="Working aboard ship" loading="lazy" src="assets/images/modernization.webp"/><figcaption><small>2018–PRESENT / NAVAL MODERNIZATION</small><strong>Shipboard engineering &amp; leadership</strong></figcaption></figure></div></section>
 
-</div>
-<div class="portrait">
-<div aria-hidden="true" class="placeholder">
-       JB
-       <span>
-        04
-       </span>
-</div>
-<img alt="" hidden="" id="headshot"/>
-<div class="portrait-caption">
-<span id="role"></span>
-<small id="role-note" hidden></small>
-<a id="archive-link" href="archive.html" hidden>VIEW HISTORICAL RECORD ↗</a>
-<small>
-        JOSEPH BULGER IV
-       </small>
-<div class="controls">
-<button aria-label="Previous portrait" id="prev">
-         ←
-        </button>
-<button aria-label="Pause rotation" id="pause">
-         Ⅱ
-        </button>
-<button aria-label="Next portrait" id="next">
-         →
-        </button>
-</div>
-</div>
-</div>
-</div>
-</section>
 <section class="lab" id="lab">
 <div class="split sim-layout">
-<div id="lab-intro">
+<div id="lab-intro"><img alt="Night vision equipment under the desert night sky" class="experimental-photo" loading="lazy" src="assets/images/experimental.webp"/>
 <p class="eyebrow">
        04 / INDEPENDENT R&amp;D
       </p>
@@ -296,7 +262,6 @@
        </b>
 </button><div class="board-overlay" hidden="" id="board-overlay"><div class="gameboard" id="board">
 </div><button aria-label="Close game" class="overlay-close" id="overlay-close">×</button></div></div>
-
 </div>
 </div>
 </section>
@@ -327,16 +292,16 @@
 </section>
 </main>
 <footer class="telemetry">
-  <div class="telemetry-heading"><strong>BULGER / IV</strong><span>EST. 1993</span></div>
-  <div class="telemetry-grid">
-    <div><span class="telemetry-label">OPERATIONAL STATUS</span><div class="status-line"><i id="status-dot"></i><strong id="operational-status">INITIALIZING</strong></div></div>
-    <div><span class="telemetry-label">LOCAL SYSTEM TIME</span><strong id="clock">--:--:--</strong><span class="telemetry-label">PACIFIC TIME / USA</span></div>
-    <div class="lifetime"><span class="telemetry-label">CONTINUOUS OPERATIONAL LIFETIME</span><div class="lifetime-grid">
-      <div><strong id="life-days">—</strong><span>DAYS</span></div><div><strong id="life-hours">—</strong><span>HOURS</span></div><div><strong id="life-minutes">—</strong><span>MINUTES</span></div><div><strong id="life-seconds">—</strong><span>SECONDS</span></div>
-    </div></div>
-    <div><span class="telemetry-label">GEOGRAPHIC REFERENCE</span><strong>36.4005° N / 115.1805° W</strong><span class="telemetry-label">GASS PEAK / LAS VEGAS, NV</span></div>
-    <div><span class="telemetry-label">ORGANIZATIONAL STRENGTH</span><strong>01 PERSONNEL</strong><span class="telemetry-label">100% EMPLOYEE RETENTION</span></div>
-  </div>
-  <div class="telemetry-bottom"><span>© <span id="year">2026</span> JOSEPH BULGER IV</span><span>INDEPENDENTLY OWNED &amp; OPERATED.</span></div>
+<div class="telemetry-heading"><strong>BULGER / IV</strong><span>EST. 1993</span></div>
+<div class="telemetry-grid">
+<div><span class="telemetry-label">OPERATIONAL STATUS</span><div class="status-line"><i id="status-dot"></i><strong id="operational-status">INITIALIZING</strong></div></div>
+<div><span class="telemetry-label">LOCAL SYSTEM TIME</span><strong id="clock">--:--:--</strong><span class="telemetry-label">PACIFIC TIME / USA</span></div>
+<div class="lifetime"><span class="telemetry-label">CONTINUOUS OPERATIONAL LIFETIME</span><div class="lifetime-grid">
+<div><strong id="life-days">—</strong><span>DAYS</span></div><div><strong id="life-hours">—</strong><span>HOURS</span></div><div><strong id="life-minutes">—</strong><span>MINUTES</span></div><div><strong id="life-seconds">—</strong><span>SECONDS</span></div>
+</div></div>
+<div><span class="telemetry-label">GEOGRAPHIC REFERENCE</span><strong>36.4005° N / 115.1805° W</strong><span class="telemetry-label">GASS PEAK / LAS VEGAS, NV</span></div>
+<div><span class="telemetry-label">ORGANIZATIONAL STRENGTH</span><strong>01 PERSONNEL</strong><span class="telemetry-label">100% EMPLOYEE RETENTION</span></div>
+</div>
+<div class="telemetry-bottom"><span>© <span id="year">2026</span> JOSEPH BULGER IV</span><span>INDEPENDENTLY OWNED &amp; OPERATED.</span></div>
 </footer>
 </body></html>

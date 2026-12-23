@@ -1,6 +1,6 @@
-const roles=[['ceo','Chief Executive Officer'],['engineer','Chief Engineer'],['janitor','Director of Facilities'],['it','Chief Information Officer'],['childhood','Chief Business Development Officer — 1997','Pre-revenue operations, 1997.'],['chef','Director of Food Services']];
+const roles=[['ceo','Chief Executive Officer'],['engineer','Chief Engineer'],['janitor','Director of Facilities'],['it','Chief Information Officer'],['childhood','Chief Business Development Officer — 1997','Pre-revenue operations, 1997.']];
 const $=id=>document.getElementById(id);let current=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
-function show(){const [file,role,note]=roles[current];const img=$('headshot');img.hidden=true;img.alt=`Joseph Bulger IV as ${role}`;img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.src=`assets/images/${file}.webp`;$('role').textContent=role; $('role-note').textContent=note||''; $('role-note').hidden=!note; $('archive-link').hidden=file!=='childhood';}
+function show(){const [file,role,note]=roles[current];const img=$('headshot');img.hidden=true;img.alt=`Joseph Bulger IV as ${role}`;img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.src=`assets/images/${file}.webp`;$('role').textContent=role; $('role-note').textContent=note||''; $('role-note').hidden=!note; $('archive-link').hidden=file!=='childhood'; img.classList.toggle('childhood',file==='childhood'); img.style.cursor=file==='childhood'?'pointer':''; img.onclick=file==='childhood'?()=>location.href='archive.html':null;}
 function advance(n){current=(current+n+roles.length)%roles.length;show()}
 function rotation(){clearInterval(timer);$('pause').textContent=paused?'▶':'Ⅱ';$('pause').setAttribute('aria-label',paused?'Resume portrait rotation':'Pause portrait rotation');if(!paused)timer=setInterval(()=>{if(!document.hidden)advance(1)},6500)}
 $('prev').onclick=()=>{advance(-1);rotation()};$('next').onclick=()=>{advance(1);rotation()};$('archive-link').addEventListener('focus',()=>{paused=true;rotation()});$('pause').onclick=()=>{paused=!paused;rotation()};show();
@@ -24,7 +24,7 @@ clock();setInterval(clock,1000);
 const teamObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)rotation();else clearInterval(timer);}}, {threshold:0.15});
 teamObserver.observe($('leadership'));
 function openTeam(){history.pushState(null,'','#leadership');centerSection($('leadership'));}
-$('meet').addEventListener('click',e=>{e.preventDefault();openTeam()});
+
 document.querySelector('nav a[href="#leadership"]').addEventListener('click',e=>{e.preventDefault();openTeam()});
 if(location.hash==='#leadership')centerSection($('leadership'));
 
