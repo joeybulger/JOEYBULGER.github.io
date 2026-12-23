@@ -8,7 +8,7 @@ $('menu').onclick=()=>{const open=$('nav').classList.toggle('open');$('menu').se
 $('resume').addEventListener('click',async e=>{e.preventDefault();try{const r=await fetch($('resume').href,{method:'HEAD'});if(!r.ok||!r.headers.get('content-type')?.includes('pdf'))throw Error();const a=document.createElement('a');a.href=$('resume').href;a.download='Joseph-Bulger-IV-Resume.pdf';a.click();$('resume-note').textContent=''}catch{$('resume-note').textContent='Résumé file not yet uploaded.'}});
 function clock(){$('year').textContent=new Date().getFullYear();$('clock').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' / PACIFIC TIME'}clock();setInterval(clock,1000);
 
-function openTeam(){ $('leadership').hidden=false; rotation(); $('leadership').scrollIntoView(); }
+function openTeam(){ $('leadership').hidden=false; rotation(); centerSection($('leadership')); }
 $('meet').addEventListener('click',e=>{e.preventDefault();openTeam()});
 document.querySelector('nav a[href="#leadership"]').addEventListener('click',e=>{e.preventDefault();openTeam()});
 $('close-team').onclick=()=>{$('leadership').hidden=true;clearInterval(timer);$('meet').focus();};
@@ -33,3 +33,13 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  document.querySelectorAll('main section:not(.hero) h2, main section:not(.hero) > p:not(.log):not(.micro), main section:not(.hero) .content > p, main section:not(.hero) .split > div > p, main section:not(.hero) h3').forEach(e=>observer.observe(e));
  document.querySelectorAll('nav a, .button').forEach(e=>e.addEventListener('pointerenter',()=>scramble(e)));
 }
+
+/* V5: center short sections in the usable viewport; align taller sections below header. */
+function centerSection(el){
+ const header=document.querySelector('header').getBoundingClientRect().height;
+ const available=window.innerHeight-header;
+ const rect=el.getBoundingClientRect();
+ const offset=Math.max(0,(available-rect.height)/2);
+ window.scrollTo({top:Math.max(0,window.scrollY+rect.top-header-offset),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+document.querySelectorAll('a[href^="#"]:not(#meet):not([href="#leadership"])').forEach(a=>a.addEventListener('click',e=>{const el=document.getElementById(a.hash.slice(1));if(!el)return;e.preventDefault();history.pushState(null,'',a.hash);centerSection(el);}));
