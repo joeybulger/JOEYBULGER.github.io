@@ -1,12 +1,24 @@
 const roles=[['ceo','Chief Executive Officer'],['engineer','Chief Engineer'],['janitor','Director of Facilities'],['it','Chief Information Officer'],['childhood','Chief Business Development Officer — 1997','Pre-revenue operations, 1997.'],['chef','Director of Food Services']];
 const $=id=>document.getElementById(id);let current=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
-function show(){const [file,role,note]=roles[current];const img=$('headshot');img.hidden=true;img.alt=`Joseph Bulger IV as ${role}`;img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.src=`assets/images/${file}.webp`;$('role').textContent=role; $('role-note').textContent=note||''; $('role-note').hidden=!note;}
+function show(){const [file,role,note]=roles[current];const img=$('headshot');img.hidden=true;img.alt=`Joseph Bulger IV as ${role}`;img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.src=`assets/images/${file}.webp`;$('role').textContent=role; $('role-note').textContent=note||''; $('role-note').hidden=!note; $('archive-link').hidden=file!=='childhood';}
 function advance(n){current=(current+n+roles.length)%roles.length;show()}
 function rotation(){clearInterval(timer);$('pause').textContent=paused?'▶':'Ⅱ';$('pause').setAttribute('aria-label',paused?'Resume portrait rotation':'Pause portrait rotation');if(!paused)timer=setInterval(()=>{if(!document.hidden)advance(1)},6500)}
-$('prev').onclick=()=>{advance(-1);rotation()};$('next').onclick=()=>{advance(1);rotation()};$('pause').onclick=()=>{paused=!paused;rotation()};show();
+$('prev').onclick=()=>{advance(-1);rotation()};$('next').onclick=()=>{advance(1);rotation()};$('archive-link').addEventListener('focus',()=>{paused=true;rotation()});$('pause').onclick=()=>{paused=!paused;rotation()};show();
 $('menu').onclick=()=>{const open=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',open)};$('nav').querySelectorAll('a').forEach(a=>a.onclick=()=>{$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')});
 $('resume').addEventListener('click',async e=>{e.preventDefault();try{const r=await fetch($('resume').href,{method:'HEAD'});if(!r.ok||!r.headers.get('content-type')?.includes('pdf'))throw Error();const a=document.createElement('a');a.href=$('resume').href;a.download='Joseph-Bulger-IV-Resume.pdf';a.click();$('resume-note').textContent=''}catch{$('resume-note').textContent='Résumé file not yet uploaded.'}});
-function clock(){$('year').textContent=new Date().getFullYear();$('clock').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' / PACIFIC TIME'}clock();setInterval(clock,1000);
+// Approximate birth time, assumed Pacific daylight time. Public client-side value.
+const birthInstant=Date.parse('1993-09-09T10:30:00-07:00');
+const pacificClock=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Los_Angeles',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function clock(){
+ const now=new Date(), time=pacificClock.format(now), hour=Number(time.slice(0,2));
+ $('year').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric'}).format(now);
+ $('clock').textContent=time;
+ $('operational-status').textContent=hour<5?'BIOLOGICAL MAINTENANCE':hour<8?'DAWN INITIALIZATION':hour<18?'FULLY OPERATIONAL':hour<22?'SUSTAINED OPERATIONS':'REDUCED READINESS';
+ $('status-dot').classList.toggle('reduced',hour<5||hour>=22);
+ const elapsed=Math.max(0,Math.floor((now.getTime()-birthInstant)/1000));
+ for(const [id,value] of [['life-days',Math.floor(elapsed/86400)],['life-hours',Math.floor(elapsed/3600)%24],['life-minutes',Math.floor(elapsed/60)%60],['life-seconds',elapsed%60]]) $(id).textContent=String(value).padStart(2,'0');
+}
+clock();setInterval(clock,1000);
 
 /* V6: leadership is always visible; start rotation when in view. */
 const teamObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)rotation();else clearInterval(timer);}}, {threshold:0.15});

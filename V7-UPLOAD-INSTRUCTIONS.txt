@@ -1,0 +1,1 @@
+Upload index.html, script.js, style.css and archive.html to the repository root. Preserve existing assets, resume, favicon, store and battleship files. Birth time assumes Pacific daylight time and is visible in JavaScript source. Archive uses reported scores pending original scan. Do not upload an unredacted assessment to a public repository.
