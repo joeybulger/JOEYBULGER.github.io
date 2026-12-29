@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#171817"/><path d="M10 13H25M17.5 13V51M10 51H25M30 13L42 51L55 13" fill="none" stroke="#eae8e1" stroke-width="6" stroke-linejoin="miter"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Bulger IV — monogram</title>
+  <rect width="64" height="64" rx="9" fill="#292a28"/>
+  <path fill="#eae8e1" d="M10 18L18 14V46L10 50Z M23 14H32L39.5 36L47 14H56L43.5 50H35.5Z"/>
+</svg>
