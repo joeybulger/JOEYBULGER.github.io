@@ -118,3 +118,6 @@ header nav{gap:clamp(13px,2vw,24px)}
 #book-list h2{font-size:clamp(23px,3vw,40px);line-height:1.08;margin-bottom:9px}
 #book-list .book-author{font:12px monospace;letter-spacing:.03em;margin:0 0 10px}
 @media(max-width:760px){#book-list{grid-template-columns:1fr;gap:0}}
+#archive-link {
+    display: none !important;
+}
