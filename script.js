@@ -1,9 +1,9 @@
 const roles=[['ceo','Chief Executive Officer'],['engineer','Field Engineer'],['janitor','Director of Facilities'],['it','Chief Information Officer'],['childhood','Chief Business Development Officer — 1997','Pre-revenue operations, 1997.']];
 const $=id=>document.getElementById(id);let current=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
-function show(){const [file,role,note]=roles[current];const img=$('headshot');img.hidden=true;img.alt=`Joseph Bulger IV as ${role}`;img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.src=`assets/images/${file}.webp`;if(img.complete&&img.naturalWidth)img.hidden=false;$('role').textContent=role; $('role-note').textContent=note||''; $('role-note').hidden=!note; $('archive-link').hidden=file!=='childhood'; img.classList.toggle('childhood',file==='childhood'); img.style.cursor=file==='childhood'?'pointer':''; img.onclick=file==='childhood'?()=>location.href='archive.html':null;}
+function show(){const [file,role,note]=roles[current];const img=$('headshot');img.hidden=true;img.alt=`Joseph Bulger IV as ${role}`;img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.src=`assets/images/${file}.webp`;if(img.complete&&img.naturalWidth)img.hidden=false;$('role').textContent=role; $('role-note').textContent=note||''; $('role-note').hidden=!note; img.classList.toggle('childhood',file==='childhood'); img.style.cursor=file==='childhood'?'pointer':''; img.onclick=file==='childhood'?()=>location.href='archive.html':null;}
 function advance(n){current=(current+n+roles.length)%roles.length;show()}
 function rotation(){clearInterval(timer);$('pause').textContent=paused?'▶':'Ⅱ';$('pause').setAttribute('aria-label',paused?'Resume portrait rotation':'Pause portrait rotation');if(!paused)timer=setInterval(()=>{if(!document.hidden)advance(1)},1800)}
-$('prev').onclick=()=>{paused=true;advance(-1);rotation()};$('next').onclick=()=>{paused=true;advance(1);rotation()};$('archive-link').addEventListener('focus',()=>{paused=true;rotation()});$('pause').onclick=()=>{paused=!paused;rotation()};show();rotation();
+$('prev').onclick=()=>{paused=true;advance(-1);rotation()};$('next').onclick=()=>{paused=true;advance(1);rotation()};$('pause').onclick=()=>{paused=!paused;rotation()};show();rotation();
 $('menu').onclick=()=>{const open=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',open)};$('nav').querySelectorAll('a').forEach(a=>a.onclick=()=>{$('nav').classList.remove('open');$('menu').setAttribute('aria-expanded','false')});
 let resumeBusy=false;
 $('resume').addEventListener('click',async e=>{e.preventDefault();if(resumeBusy)return;resumeBusy=true;const note=$('resume-note');note.textContent='RECORD LOCATED / PUBLIC RELEASE AUTHORIZED';try{await new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:850));const a=document.createElement('a');a.href=$('resume').href;a.download='Joseph-Bulger-IV-Resume.pdf';document.body.append(a);a.click();a.remove();note.textContent='FILE TRANSFER REQUESTED';}finally{resumeBusy=false;}});
@@ -24,9 +24,6 @@ clock();setInterval(clock,1000);
 /* V6: leadership is always visible; start rotation when in view. */
 const teamObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting)rotation();else clearInterval(timer);}}, {threshold:0.01});
 teamObserver.observe($('leadership'));
-function openTeam(){history.pushState(null,'','#leadership');centerSection($('leadership'));}
-
-document.querySelector('nav a[href="#leadership"]').addEventListener('click',e=>{e.preventDefault();openTeam()});
 if(location.hash==='#leadership')centerSection($('leadership'));
 
 /* V5: center short sections in the usable viewport; align taller sections below header. */

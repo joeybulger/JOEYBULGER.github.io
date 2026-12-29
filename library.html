@@ -1,2 +1,85 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Personal reading list and selected works"><title>Library | Bulger IV</title><link rel="stylesheet" href="style.css?v=11"><link rel="icon" href="favicon.svg"><script defer src="books.js?v=11"></script><script defer src="library.js?v=11"></script></head>
-<body class="secondary-page"><header><a class="brand" href="index.html">BULGER <span>/</span> IV</a><a class="textlink" href="index.html">RETURN HOME ↗</a></header><main class="reading"><p class="eyebrow">PERSONAL LIBRARY</p><h1>READING.</h1><p class="lead">Books, ideas and selected commentary.</p><div class="reading-empty" id="book-empty"><h2>Reading list forthcoming.</h2><p>Titles and notes will be added as the library is catalogued.</p></div><div id="book-list"></div></main><footer><span>BULGER / IV</span><a href="privacy.html">PRIVACY</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Personal reading list and public technical references">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Library | Joey Bulger IV</title>
+<link rel="stylesheet" href="style.css?v=11">
+<link rel="icon" href="favicon.svg">
+<script defer src="books.js?v=11"></script>
+<script defer src="library.js?v=11"></script>
+<style>
+.library-nav{display:flex;gap:18px;flex-wrap:wrap;margin:25px 0 36px}
+.library-nav a{font:700 12px monospace;border-bottom:1px solid var(--line);padding:10px 0;letter-spacing:.06em}
+.library-group{border-top:1px solid var(--line);padding:30px 0 40px;scroll-margin-top:90px}
+.library-group h2{font-size:clamp(30px,4vw,58px);line-height:1.04;margin:0 0 10px}
+.library-group>p{margin:0 0 20px}
+.library-ref{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:12px 30px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.library-ref h3{font-size:clamp(21px,2.6vw,34px);line-height:1.12;margin:0 0 8px}
+.library-ref p{margin:6px 0;font-size:15px;line-height:1.55}
+.library-ref .micro{margin:0 0 10px;font:11px/1.5 monospace;letter-spacing:.06em}
+.ref-links{display:grid;gap:8px;align-self:center}
+.ref-links a{margin:0;padding:12px 9px;gap:8px;line-height:1.4;letter-spacing:.025em}
+.ref-links a.textlink{text-decoration:underline;text-underline-offset:4px}
+.library-group .reading-empty{margin-top:20px}
+.library-group .reading-empty h3{line-height:1.2}
+@media(max-width:760px){.library-ref{grid-template-columns:1fr;gap:10px}.ref-links{grid-template-columns:1fr}.reading{padding-top:45px}.library-group{padding-bottom:24px}}
+</style>
+</head>
+<body class="secondary-page">
+<header><a class="brand" href="index.html">BULGER <span>/</span> IV</a><a class="textlink" href="index.html">RETURN HOME ↗</a></header>
+<main class="reading">
+<p class="eyebrow">PERSONAL LIBRARY</p>
+<h1>LIBRARY.</h1>
+<p class="lead">Reading and technical references.</p>
+<div class="library-nav"><a href="#technical">TECHNICAL REFERENCES ↓</a><a href="#reading">READING ↓</a></div>
+<div class="library-group" id="technical">
+<h2>Technical references.</h2>
+<p>Publicly available naval installation and workmanship standards. Verify the applicable revision and contract requirements before use.</p>
+<article class="library-ref">
+<div>
+<p class="micro">FIBER OPTICS / PART 6 · TESTS</p>
+<h3>MIL-STD-2042-6B(SH)</h3>
+<p>Fiber Optic Cable Topology Installation Standard Methods for Naval Ships (Tests).</p>
+<p class="micro">25 JUL 2002 · ARCHIVED EDITION · DISTRIBUTION A</p>
+</div>
+<div class="ref-links">
+<a class="button" href="MIL-STD-2042-6B.pdf">ARCHIVED PDF ↗</a>
+<a class="textlink" href="https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=111385">NEWER REVISION / DLA ↗</a>
+</div>
+</article>
+<article class="library-ref">
+<div>
+<p class="micro">SHIP REPAIR / STANDARD ITEMS</p>
+<h3>FY27 NAVSEA Standard Items</h3>
+<p>Standard item package for ship repair, alteration and modernization.</p>
+<p class="micro">FY27 · OFFICIAL NAVSEA SOURCE</p>
+</div>
+<div class="ref-links">
+<a class="button" href="https://www.navsea.navy.mil/Portals/103/Documents/SSRAC/NSI/FY27/FY27_NAVSEA_Standard_Items_Package.pdf">VIEW PDF / NAVSEA ↗</a>
+</div>
+</article>
+<article class="library-ref">
+<div>
+<p class="micro">ELECTRICAL INSTALLATION / GENERAL STANDARD</p>
+<h3>MIL-STD-2003A(SH)</h3>
+<p>Electric Plant Installation Standard Methods for Surface Ships and Submarines. General standard; individual parts are separate publications.</p>
+<p class="micro">03 SEP 2009 · ARCHIVED EDITION · DISTRIBUTION A</p>
+</div>
+<div class="ref-links">
+<a class="button" href="MIL-STD-2003A.pdf">ARCHIVED PDF ↗</a>
+<a class="textlink" href="https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=37217">NEWER REVISION / DLA ↗</a>
+</div>
+</article>
+</div>
+<div class="library-group" id="reading">
+<h2>Reading.</h2>
+<div class="reading-empty" id="book-empty"><h3>Reading list forthcoming.</h3><p>Titles and notes will be added as the library is catalogued.</p></div>
+<div id="book-list"></div>
+</div>
+</main>
+<footer><span>BULGER / IV</span><a href="privacy.html">PRIVACY</a></footer>
+</body>
+</html>
