@@ -1,10 +1,11 @@
 BEGIN:VCARD
 VERSION:3.0
-N:Bulger IV;Joseph;;;
+N:Bulger;Joseph;;;IV
 FN:Joseph (Joey) Bulger IV
+NICKNAME:Joey
 ORG:Boarhog LLC
 TITLE:Director of Modernization
-EMAIL;TYPE=WORK,INTERNET:joey.bulger4@boarhogllc.com
-TEL;TYPE=CELL:+17605856196
+EMAIL;TYPE=INTERNET,WORK:joey.bulger4@boarhogllc.com
+TEL;TYPE=CELL,VOICE:+17605856196
 URL:https://joeybulger.com/
 END:VCARD
