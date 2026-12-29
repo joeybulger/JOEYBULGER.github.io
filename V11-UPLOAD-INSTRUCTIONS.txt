@@ -1,0 +1,47 @@
+JOEYBULGER.COM / V11
+Incremental GitHub Pages update based on V10 + V10.1 + V10.2.
+
+INSTALL
+1. Download the ZIP and extract it. Do not upload the ZIP itself.
+2. In your existing GitHub repository, keep the current branch and existing files.
+3. Upload all extracted files and folders at the repository root (the directory
+   that already contains index.html). Merge the assets folder with the existing
+   assets folder. Accept replacement of the four existing source files as applicable.
+4. Commit changes and wait for GitHub Pages to rebuild. Hard-refresh or use a
+   private window. On an iPhone, test Safari normally and in a new tab.
+5. DO NOT delete the existing assets/images, existing assets/documents/resume.pdf,
+   favicon.svg, favicon.ico, CNAME, README, or archive.html. This package contains
+   only the new assets and changed/new source files. Store and historical archive
+   remain the prior versions; their existing links are preserved.
+
+NEW FEATURES
+- Subtle Pacific-time lighting and selected holiday acknowledgments.
+- First-visit initialization, Returning Visitor (local only), thin scroll progress.
+- Selected word scrambling with fixed text footprint, subtle desktop parallax,
+  photo information, original V10 portrait cycle, optional local audio off by default.
+- Personal geography under Individual. 16 city-level locations, no travel dates
+  or routes. Click a marker or choose a location from the list; Pearl Harbor
+  and Portland reveal original media. The RIMPAC year is approximate.
+- Fictional Battleship missile effects; 5x5 grid, no firing delay, exact local
+  cost of $1,875,000/shot and capped expenditure $46,875,000; staged simulation
+  failure and refresh-only restart. No actual browser crash and no server costs.
+- Contact card, shareable QR, library placeholder, privacy page.
+- No external JavaScript, paid service, analytics, or global visit counter.
+- Electronics/fiber demos reserved for V11.1.
+
+LIBRARY
+books.js contains an empty array intentionally. When ready, supply title and
+author, optional short commentary, and optional authorized HTTPS or local
+reading link. Do not add complete copyrighted books without permission.
+Large public-domain works can be divided into volumes; verify the edition.
+
+VALIDATION AND REVIEW
+The JavaScript syntax, game logic (25 rapid clicks, repeat clicks, maximum cost,
+reset, fake failure), HTML IDs and links, SVG map and video duration were tested.
+Desktop/mobile visual testing was not possible because local Chromium could not
+launch. Before public release, confirm portrait rotation, map pins, mobile,
+QR scan, audio, contact card, existing PDF and galleries. The video is 11s,
+no autoplay; existing resume and favicon are not packaged. Confirm photo
+captions and authorization to publicly release installation-related imagery and
+the supplied video. Your existing public professional email, phone and Gass
+Peak landmark reference are unchanged. No new exact residence data is included.

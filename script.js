@@ -1,6 +1,6 @@
-const roles=[['ceo','Chief Executive Officer'],['engineer','Chief Engineer'],['janitor','Director of Facilities'],['it','Chief Information Officer'],['childhood','Chief Business Development Officer — 1997','Pre-revenue operations, 1997.']];
+const roles=[['ceo','Chief Executive Officer'],['engineer','Field Engineer'],['janitor','Director of Facilities'],['it','Chief Information Officer'],['childhood','Chief Business Development Officer — 1997','Pre-revenue operations, 1997.']];
 const $=id=>document.getElementById(id);let current=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
-function show(){const [file,role,note]=roles[current];const img=$('headshot');img.hidden=true;img.alt=`Joseph Bulger IV as ${role}`;img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.src=`assets/images/${file}.webp`;$('role').textContent=role; $('role-note').textContent=note||''; $('role-note').hidden=!note; $('archive-link').hidden=file!=='childhood'; img.classList.toggle('childhood',file==='childhood'); img.style.cursor=file==='childhood'?'pointer':''; img.onclick=file==='childhood'?()=>location.href='archive.html':null;}
+function show(){const [file,role,note]=roles[current];const img=$('headshot');img.hidden=true;img.alt=`Joseph Bulger IV as ${role}`;img.onload=()=>img.hidden=false;img.onerror=()=>img.hidden=true;img.src=`assets/images/${file}.webp`;if(img.complete&&img.naturalWidth)img.hidden=false;$('role').textContent=role; $('role-note').textContent=note||''; $('role-note').hidden=!note; $('archive-link').hidden=file!=='childhood'; img.classList.toggle('childhood',file==='childhood'); img.style.cursor=file==='childhood'?'pointer':''; img.onclick=file==='childhood'?()=>location.href='archive.html':null;}
 function advance(n){current=(current+n+roles.length)%roles.length;show()}
 function rotation(){clearInterval(timer);$('pause').textContent=paused?'▶':'Ⅱ';$('pause').setAttribute('aria-label',paused?'Resume portrait rotation':'Pause portrait rotation');if(!paused)timer=setInterval(()=>{if(!document.hidden)advance(1)},1800)}
 $('prev').onclick=()=>{paused=true;advance(-1);rotation()};$('next').onclick=()=>{paused=true;advance(1);rotation()};$('archive-link').addEventListener('focus',()=>{paused=true;rotation()});$('pause').onclick=()=>{paused=!paused;rotation()};show();rotation();
@@ -28,26 +28,6 @@ function openTeam(){history.pushState(null,'','#leadership');centerSection($('le
 
 document.querySelector('nav a[href="#leadership"]').addEventListener('click',e=>{e.preventDefault();openTeam()});
 if(location.hash==='#leadership')centerSection($('leadership'));
-
-/* V3: text-only scramble; preserves links, line breaks and accessible names. */
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
- const active=new WeakMap();
- function scramble(el){
-  if(active.has(el))return;
-  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];
-  while(walker.nextNode()){const n=walker.currentNode;if(n.nodeValue.trim())nodes.push([n,n.nodeValue]);}
-  if(!nodes.length)return;
-  const label=el.textContent.trim();const prior=el.getAttribute('aria-label');el.setAttribute('aria-label',label);const start=performance.now();active.set(el,true);
-  function frame(now){const progress=Math.min(1,(now-start)/1900);for(const [n,original] of nodes){n.nodeValue=Array.from(original,(c,i)=> /[a-z0-9]/i.test(c)&&i>=original.length*progress?glyphs[Math.floor(Math.random()*glyphs.length)]:c).join('');}if(progress<1)requestAnimationFrame(frame);else{for(const [n,v] of nodes)n.nodeValue=v;active.delete(el);if(prior===null)el.removeAttribute('aria-label');else el.setAttribute('aria-label',prior);}}
-  frame(performance.now());
- }
- const intro=()=>document.querySelectorAll('header .brand, nav a, .hero h1, .hero .eyebrow, .hero .lead, .hero .button').forEach(scramble);
- if(document.readyState==='complete')setTimeout(intro,250);else window.addEventListener('load',()=>setTimeout(intro,250),{once:true});
- const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){scramble(e.target);observer.unobserve(e.target)}}),{threshold:.25});
- document.querySelectorAll('main section:not(.hero) h2, main section:not(.hero) > p:not(.log):not(.micro), main section:not(.hero) .content > p, main section:not(.hero) .split > div > p, main section:not(.hero) h3').forEach(e=>observer.observe(e));
- document.querySelectorAll('nav a, .button:not(#resume)').forEach(e=>e.addEventListener('pointerenter',()=>scramble(e)));
-}
 
 /* V5: center short sections in the usable viewport; align taller sections below header. */
 function centerSection(el){
