@@ -1,0 +1,9 @@
+JOEYBULGER.COM V11.5 — Battleship telemetry
+
+This incremental update uses the existing V11.3 homepage and V11 game script (compatible with V11.4 library changes).
+Extract and upload index.html and battleship.js to the root of the existing joeybulger.com repository. Commit the changes. Do not upload to bulgerco.com; its files are separate.
+No changes to CSS files, assets, other pages, library documents, CNAME or DNS are required.
+
+The game presents one fictional named destroyer, one radar contact, a compact nine-field mock strike readout, a 5×5 board, and sequential VLS cells (1)–(25). The displayed target ID corresponds to the selected board square; the cell corresponds to the accepted shot number. Displayed range/bearing/elevation/lead values are independent decorative samples, not real firing solutions. Launch time is the UTC timestamp of the simulated click. Guidance and weapon text are the supplied fictional game labels. Cost, reversals, surrender behavior and refresh-only simulated failure remain unchanged.
+
+JavaScript simulation tests passed for all 25 accepted shots, duplicate-click rejection, reset, exact expenditure cap and failure. Board geometry is unchanged; the telemetry replaces the missile silhouette and condenses the stats and log. Actual desktop/mobile rendering has not been verified.

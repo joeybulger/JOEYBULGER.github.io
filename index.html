@@ -11,7 +11,7 @@
 <link href="style.css?v=11" rel="stylesheet"/>
 <script defer="" src="script.js?v=11.1">
 </script>
-<script defer="" src="battleship.js?v=11">
+<script defer="" src="battleship.js?v=11.5">
 </script>
 <link href="favicon.svg?v=6" rel="icon" type="image/svg+xml"/>
 <link href="favicon.ico?v=6" rel="alternate icon"/>
@@ -42,6 +42,39 @@
 @media(max-width:1320px){.static-geography .map-swipe{display:block}}
 @media(max-width:760px){#contact .contact-layout{grid-template-columns:1fr;gap:28px}.static-geography-body{padding-top:16px}.contact-main .button{max-width:100%;white-space:normal}}
 .contact-file-fallback{display:inline-block;font:11px/1.5 monospace;color:var(--muted);text-decoration:underline;text-underline-offset:3px;margin:3px 0 0}
+
+/* V11.5 — compact, fictional single-contact telemetry */
+.lab #game .sim-contact{border-bottom:1px solid #45654b;padding-bottom:6px;margin-bottom:5px}
+.lab #game .sim-contact .eyebrow{font:700 9px/1.25 monospace;letter-spacing:.055em;margin:0 0 4px;color:#a9b9a9}
+.lab #game .sim-target{font:700 clamp(13px,1.25vw,17px)/1.22 monospace;letter-spacing:-.035em;color:#c4e3a9;margin:0;overflow-wrap:anywhere}
+.lab #game .strike-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;margin:0;padding:0;font:11px/1.25 monospace;font-variant-numeric:tabular-nums}
+.lab #game .strike-readout>div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;min-width:0;border-bottom:1px solid #45654b55;padding:2px 0}
+.lab #game .strike-readout .strike-wide{grid-column:1/-1}
+.lab #game .strike-readout dt{color:#a9b9a9;font-size:10px;margin:0;flex-shrink:0}
+.lab #game .strike-readout dd{margin:0;text-align:right;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.lab #game .sim-disclaimer{font:9px/1.25 monospace;margin:6px 0;color:#a9b9a9}
+.lab #game .game-stats{grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.5fr);gap:6px;border-top:1px solid #45654b;padding-top:6px;font:10px/1.2 monospace}
+.lab #game .game-stats div:last-child{grid-column:auto}
+.lab #game .game-stats strong{font-size:clamp(16px,1.7vw,25px);margin-top:3px;white-space:nowrap}
+.lab #game .game-stats div:last-child strong{font-size:clamp(14px,1.5vw,22px)}
+.lab #game .launch-track{margin-top:5px;height:14px}
+.lab #game .log{min-height:0;height:66px;margin:6px 0;padding:7px;font:11px/1.35 monospace;overflow:auto}
+.lab #game .button{min-height:40px;margin-top:1px}
+@media(max-width:760px){
+ .lab #game .strike-readout{gap:3px 8px;font-size:10px}
+ .lab #game .strike-readout dt{font-size:9px}
+ .lab #game .game-stats strong{font-size:19px}
+ .lab #game .game-stats div:last-child strong{font-size:15px}
+ .lab #game .button{min-height:44px}
+}
+@media(max-width:360px){
+ .lab #game{padding:11px}
+ .lab #game .strike-readout>div{gap:3px}
+ .lab #game .strike-readout dt{font-size:8.5px}
+ .lab #game .game-stats{font-size:9px}
+ .lab #game .game-stats div:last-child strong{font-size:13px}
+}
+
 </style>
 </head>
 <body><div id="scroll-progress" aria-hidden="true"></div><div id="startup" hidden role="status"><span>BULGER / IV</span><span id="startup-text">SYSTEM INITIALIZATION</span></div>
@@ -220,7 +253,7 @@
        Naval warfare simulator
       </h3>
 <p>
-       Engage the opposing fleet. The opposing fleet reserves certain administrative privileges.
+       Designated contact: Sovremennyy-Nanchang Project-Type 055, a fictional destroyer. The opposing vessel reserves certain administrative privileges.
       </p>
 <button aria-controls="game" aria-expanded="false" class="button" id="launch">
        INITIATE HOSTILITIES ↘
@@ -228,16 +261,22 @@
 </div><div hidden="" id="game">
 <div class="game-layout">
 <div>
-<p class="eyebrow">
-          MUNITION / BLOCK IV TOMAHAWK (TLAM-E)
-         </p>
-<svg aria-label="Stylized missile silhouette" class="munition" role="img" viewbox="0 0 300 75">
-<path d="M20 30H260L290 37.5 260 45H20Z M40 30L20 12H48L75 30 M40 45L20 63H48L75 45 M140 30L115 10H155L185 30 M140 45L115 65H155L185 45" fill="currentColor">
-</path>
-</svg>
-<p class="micro">
-          SIMULATION UNIT COST: $1,875,000 (ILLUSTRATIVE)
-         </p>
+<div class="sim-contact">
+<p class="eyebrow">SIMULATED FIRE CONTROL / 01 CONTACT</p>
+<h3 class="sim-target">Sovremennyy-Nanchang Project-Type 055</h3>
+</div>
+<dl class="strike-readout" aria-label="Latest simulated strike">
+<div><dt>Target ID</dt><dd id="strike-id">—</dd></div>
+<div><dt>Launch cell</dt><dd id="strike-cell">Mk41 VLS (—)</dd></div>
+<div><dt>Range</dt><dd id="strike-range">— NM</dd></div>
+<div><dt>Bearing</dt><dd id="strike-bearing">—°</dd></div>
+<div><dt>Elevation</dt><dd id="strike-elevation">—°</dd></div>
+<div><dt>Lead</dt><dd id="strike-lead">— sec</dd></div>
+<div class="strike-wide"><dt>Weapon</dt><dd>Block IV Tomahawk (TLAM-E)</dd></div>
+<div class="strike-wide"><dt>Launch time</dt><dd id="strike-time">— UTC</dd></div>
+<div class="strike-wide"><dt>Guidance</dt><dd>Mid-course IR + Terminal KV</dd></div>
+</dl>
+<p class="sim-disclaimer">Fictional game telemetry · $1,875,000 simulated unit cost</p>
 <div class="game-stats">
 <div>
            SHOTS FIRED
@@ -274,27 +313,7 @@
 </div>
 <div class="radar-column">
 <div class="radar-stage"><button aria-controls="game" aria-expanded="false" aria-label="Open naval warfare simulator" class="radar" id="radar-launch">
-<div>
-</div>
-<i>
-</i>
-<i style="left:68%;top:37%">
-</i>
-<i style="left:74%;top:30%">
-</i>
-<i style="left:58%;top:42%">
-</i>
-<i style="left:78%;top:44%">
-</i>
-<i style="left:46%;top:29%">
-</i>
-<i style="left:33%;top:65%">
-</i>
-<i style="left:38%;top:71%">
-</i>
-<b>
-        SIM / 001 · CONTACTS 08
-       </b>
+<div></div><i></i><b>SIM / 001 · CONTACTS 01</b>
 </button><div class="board-overlay" hidden="" id="board-overlay"><div class="gameboard" id="board">
 </div><button aria-label="Close game" class="overlay-close" id="overlay-close">×</button></div></div>
 </div>
