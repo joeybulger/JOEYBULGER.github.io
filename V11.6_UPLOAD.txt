@@ -1,0 +1,15 @@
+JOEYBULGER.COM V11.6 — game-over screen update
+
+Requires V11.5. Extract and upload index.html, Desert.webp and anduril-logo.png to the root of the existing joeybulger.com repository. Commit changes. Do not upload to bulgerco.com.
+The V11.6_UPLOAD.txt file is instructions only. No changes to battleship.js, style.css, DNS, existing assets or documents are necessary.
+
+Game-over screen:
+• BANKRUPT. YOU LOSE.
+• Request alternate munitions. Perhaps Barracuda-500M?
+• Illustrative alternate game costs: $216,000 per unit and $5,400,000 for 25 rounds; not verified vendor prices.
+• Locally packaged Anduril wordmark linking to the supplied Barracuda website.
+• User-supplied Desert.webp on the right of desktop screens, stacked below the readout on narrow screens.
+• Existing game, original costs and refresh control remain unchanged.
+
+Logo: Anduril Industries, via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Anduril_Industries_Logo.svg (PNG preview of original logo). Trademark remains with its owner. No affiliation or endorsement implied.
+Static HTML checks and image validation passed; live desktop/mobile rendering has not been verified.

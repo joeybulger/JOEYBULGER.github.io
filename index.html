@@ -75,6 +75,47 @@
  .lab #game .game-stats div:last-child strong{font-size:13px}
 }
 
+
+/* V11.6 — full-screen game-over layout; no changes to the active board. */
+#failure{padding:clamp(20px,5.2vw,80px);box-sizing:border-box}
+#failure .failure-shell{max-width:1320px;margin:0 auto}
+#failure .failure-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4.4vw,70px);align-items:center;padding-top:clamp(17px,2vw,32px)}
+#failure .failure-copy{min-width:0}
+#failure #failure-title{font:800 clamp(35px,5vw,72px)/.99 Arial,Helvetica,sans-serif;letter-spacing:-.055em;margin:10px 0 20px;overflow-wrap:normal}
+#failure .failure-results,#failure .alternate-cost dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px;padding:14px 0;border-block:1px solid #45654b}
+#failure .failure-results div,#failure .alternate-cost dl div{min-width:0}
+#failure .failure-results dt,#failure .alternate-cost dt{color:#a9b9a9;text-transform:uppercase;font:10px/1.4 monospace;margin:0 0 6px}
+#failure .failure-results dd,#failure .alternate-cost dd{font:700 clamp(16px,2.2vw,32px)/1.1 monospace;font-variant-numeric:tabular-nums;letter-spacing:-.06em;margin:0;overflow-wrap:anywhere}
+#failure .failure-results div:nth-child(2){grid-column:span 1}
+#failure .failure-results div:nth-child(2) dd{font-size:clamp(14px,1.85vw,25px);white-space:nowrap}
+#failure .failure-suggestion{font:700 clamp(16px,1.7vw,24px)/1.35 monospace;margin:18px 0 12px}
+#failure .alternate-cost{border:1px solid #45654b;background:#14281d80;padding:16px;margin-bottom:20px}
+#failure .alternate-cost dl{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 0 12px;border-top:0;margin:0 0 10px}
+#failure .alternate-cost dd{font-size:clamp(18px,2.5vw,30px);color:#dce9b8;white-space:nowrap}
+#failure .failure-small{font:10px/1.45 monospace;color:#a9b9a9;margin:0 0 14px}
+#failure .anduril-link{display:inline-flex;align-items:center;gap:20px;padding:10px 14px;border:1px solid #a9b9a9;background:#eae8e1;color:#0b1710;max-width:100%}
+#failure .anduril-link img{display:block;width:clamp(112px,16vw,172px);height:auto;max-width:100%}
+#failure .anduril-link span{font:18px/1 monospace}
+#failure .anduril-link:hover{background:#fff}
+#failure .anduril-link:focus-visible{outline:2px solid #dce9b8;outline-offset:4px}
+#failure .failure-photo{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}
+#failure .failure-photo img{width:100%;max-height:min(65vh,620px);height:auto;object-fit:contain;object-position:center}
+#failure .failure-photo figcaption{font:10px/1.6 monospace;color:#a9b9a9;margin-top:9px;text-align:center}
+#failure #restore{min-height:44px}
+@media(max-width:850px){
+ #failure .failure-layout{grid-template-columns:1fr;gap:28px}
+ #failure .failure-photo img{max-width:470px;max-height:none}
+ #failure .failure-results dd{font-size:clamp(16px,4vw,26px)}
+ #failure .failure-results div:nth-child(2) dd{font-size:clamp(14px,3.6vw,23px)}
+ #failure .alternate-cost dd{font-size:clamp(18px,4.7vw,29px)}
+}
+@media(max-width:360px){
+ #failure .failure-results{gap:7px}
+ #failure .failure-results dt,#failure .alternate-cost dt{font-size:9px}
+ #failure .failure-results div:nth-child(2) dd{font-size:12px}
+ #failure .alternate-cost{padding:12px}
+}
+
 </style>
 </head>
 <body><div id="scroll-progress" aria-hidden="true"></div><div id="startup" hidden role="status"><span>BULGER / IV</span><span id="startup-text">SYSTEM INITIALIZATION</span></div>
@@ -366,4 +407,28 @@
 <div><span class="telemetry-label">LOCAL VISITOR STATUS</span><strong id="visitor-count">SESSION ACTIVE</strong><span class="telemetry-label">NOT A GLOBAL VISIT COUNTER</span></div></div>
 <div class="telemetry-bottom"><span>© <span id="year">A HUMAN ENTERPRISE.</span> JOSEPH BULGER IV</span><span id="date-note">INDEPENDENTLY OWNED &amp; OPERATED.</span><button id="sound-toggle" type="button" aria-pressed="false">INTERFACE AUDIO / OFF</button><a href="privacy.html">PRIVACY</a></div>
 </footer>
-<dialog aria-labelledby="failure-title" id="failure"><div class="failure-scan" aria-hidden="true"></div><p id="failure-stage" role="status">SYSTEM HALTED</p><p class="eyebrow">SIMULATION / CRITICAL SYSTEM FAILURE</p><h2 id="failure-title">FISCAL INSOLVENCY.</h2><p>MISSILES EXPENDED: 25<br/>TOTAL COST: $46,875,000<br/>CONFIRMED KILLS: 0</p><p>Congressional oversight initiated. All personnel have been reassigned.</p><button class="button" id="restore">RESTART SYSTEM / REFRESH</button></dialog><div hidden="" id="logo-note" role="status"></div><!-- This organization has no dedicated web development department. You are currently inspecting its entire output. --></body></html>
+<dialog aria-labelledby="failure-title" id="failure">
+<div class="failure-scan" aria-hidden="true"></div>
+<div class="failure-shell">
+<p id="failure-stage" role="status">SYSTEM HALTED</p>
+<div class="failure-layout">
+<div class="failure-copy">
+<p class="eyebrow">SIMULATION / CRITICAL SYSTEM FAILURE</p>
+<h2 id="failure-title">BANKRUPT. YOU LOSE.</h2>
+<dl class="failure-results" aria-label="Final simulation results">
+<div><dt>Missiles expended</dt><dd>25</dd></div>
+<div><dt>Total cost</dt><dd>$46,875,000</dd></div>
+<div><dt>Confirmed kills</dt><dd>0</dd></div>
+</dl>
+<p class="failure-suggestion">Request alternate munitions. Perhaps Barracuda-500M?</p>
+<div class="alternate-cost">
+<dl aria-label="Illustrative alternate simulation costs"><div><dt>Unit cost</dt><dd>$216,000</dd></div><div><dt>25-round volley</dt><dd>$5,400,000</dd></div></dl>
+<p class="failure-small">Illustrative game costs · Not vendor-confirmed pricing.</p>
+<a class="anduril-link" href="https://www.anduril.com/barracuda" target="_blank" rel="noopener noreferrer" aria-label="Anduril Barracuda website (opens in a new tab)"><img src="anduril-logo.png" width="960" height="176" alt="Anduril"><span aria-hidden="true">↗</span></a>
+</div>
+<button class="button" id="restore">RESTART SYSTEM / REFRESH</button>
+</div>
+<figure class="failure-photo"><img src="Desert.webp" width="620" height="691" alt="Personal photograph in the desert at dusk" decoding="async"><figcaption>PERSONAL PHOTOGRAPH / DESERT AT DUSK</figcaption></figure>
+</div>
+</div>
+</dialog><div hidden="" id="logo-note" role="status"></div><!-- This organization has no dedicated web development department. You are currently inspecting its entire output. --></body></html>
