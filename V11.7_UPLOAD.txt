@@ -1,0 +1,3 @@
+JOEYBULGER.COM V11.7 — Simplified game-over screen
+
+Replace index.html in the root of the existing joeybulger.com GitHub repository. No other files are required. The previously uploaded Desert.webp and anduril-logo.png are no longer referenced and can be left in place or removed. The game and final original expenditure summary are unchanged. The alternate photo and prices have been removed; a plain text link to the supplied Barracuda webpage remains.
